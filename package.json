@@ -2,6 +2,9 @@
   "name": "nova-tech-project",
   "private": true,
   "scripts": {
+    "postinstall": "npm --prefix backend install",
+    "build": "npm --prefix backend install --omit=dev && npm --prefix backend run build",
+    "start": "npm --prefix backend start",
     "dev": "concurrently --names backend,frontend \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\""
   },
   "devDependencies": {

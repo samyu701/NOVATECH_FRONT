@@ -4,6 +4,7 @@
   "description": "NOVA TECH UPVC business management API",
   "main": "server.js",
   "scripts": {
+    "build": "npm install --omit=dev && node -e \"console.log('Backend dependencies installed')\"",
     "start": "node server.js",
     "dev": "node --watch server.js",
     "seed": "node seed.js"
@@ -23,7 +24,15 @@
     "jsonwebtoken": "^9.0.3",
     "morgan": "^1.12.1",
     "multer": "^2.5.0",
-    "mysql2": "^3.26.6",
+    "mysql2": "^3.27.0",
     "pdfkit": "^0.21.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samyu701/NOVATECH_BACKEND.git"
+  },
+  "bugs": {
+    "url": "https://github.com/samyu701/NOVATECH_BACKEND/issues"
+  },
+  "homepage": "https://github.com/samyu701/NOVATECH_BACKEND#readme"
 }

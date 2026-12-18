@@ -2,16 +2,34 @@ const mysql = require('mysql2/promise');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
+const databaseUrl = process.env.MYSQL_URL || process.env.DATABASE_URL;
+let urlConfig = {};
+
+if (databaseUrl) {
+  const url = new URL(databaseUrl);
+  urlConfig = {
+    host: url.hostname,
+    port: Number(url.port || 3306),
+    user: decodeURIComponent(url.username),
+    password: decodeURIComponent(url.password),
+    database: decodeURIComponent(url.pathname.replace(/^\//, '')),
+  };
+}
+
+const sslEnabled = process.env.DB_SSL === 'true';
+const ssl = sslEnabled ? { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' } : undefined;
+
 const config = {
-  host: process.env.DB_HOST || 'localhost',
-  port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'jen_tech',
+  host: urlConfig.host || process.env.DB_HOST || 'localhost',
+  port: urlConfig.port || Number(process.env.DB_PORT || 3306),
+  user: urlConfig.user || process.env.DB_USER || 'root',
+  password: urlConfig.password || process.env.DB_PASSWORD || '',
+  database: urlConfig.database || process.env.DB_NAME || 'nova_tech',
 };
 
 const pool = mysql.createPool({
   ...config,
+  ...(ssl ? { ssl } : {}),
   waitForConnections: true,
   connectionLimit: 10,
   decimalNumbers: true
@@ -23,6 +41,7 @@ async function initializeDatabase() {
     port: config.port,
     user: config.user,
     password: config.password,
+    ...(ssl ? { ssl } : {}),
   });
 
   try {
